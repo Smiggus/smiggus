@@ -24,7 +24,7 @@ Vendor data comes in at one end and broker orders go out at the other. The publi
 
 | Project | What it does | Stack |
 | --- | --- | --- |
-| [Lean Data Platform](https://github.com/Smiggus/lean-data-platform) | Point-in-time market data: vendor ingestion, fundamentals keyed on filing date, split- and dividend-adjusted returns, a survivorship-free universe, a quarantine gate and about 80 data-quality checks. Publishes to Parquet and Iceberg. | Dagster, PostgreSQL / TimescaleDB, Iceberg, k3s |
+| [Data Platform](https://github.com/Smiggus/lean-data-platform) | Point-in-time market data: vendor ingestion, fundamentals keyed on filing date, split- and dividend-adjusted returns, a survivorship-free universe, a quarantine gate and about 80 data-quality checks. Publishes to Parquet and Iceberg. | Dagster, PostgreSQL / TimescaleDB, Iceberg, k3s |
 | [Meridian](https://github.com/Smiggus/meridian-factor-platform) | Daily factor scores for US equities, served over a read-only API. Uses statistical and ML models, including a factor risk model (market, 10 sectors, 7 styles) that blends EWMA with per-stock GARCH(1,1) specific variance. Volatility and direction forecasting in progress. | Python, FastAPI, Dagster, DuckDB |
 | [Argus](https://github.com/Smiggus/argus-execution) | Turns strategy targets into orders: nets sleeves into one book, applies risk limits last, sends orders through safety checks and reconciles fills with the broker. Runs on a paper account. | Python, PostgreSQL, Interactive Brokers, LEAN |
 | Datamart (private) | One dbt project that publishes every dataset to a shared schema. Each producer adds its models through merge requests. | dbt, PostgreSQL, Dagster |
