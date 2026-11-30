@@ -11,7 +11,7 @@
 
 ---
 
-I work where markets and engineering meet, and my two degrees cover both sides:
+I have two master's degrees, one in finance and one in data science:
 
 - **MSc Applied Finance**, Singapore Management University
 - **Master in Business Analytics and Data Science: Advanced AI**, IE University (Advanced Tech Track, finishing 2027)
@@ -22,26 +22,26 @@ I work where markets and engineering meet, and my two degrees cover both sides:
 
 ---
 
-## 🏗️ The platform
+## The Platform
 
-Vendor data comes in at one end and broker orders go out at the other. The public repos are cut-down copies of private codebases: the code, without the data, the book or the strategies.
+A trading platform I built and run myself, from market data through to broker orders. The public repos are trimmed copies of private code, with no data or strategies included.
 
 | | What it does | Stack |
 | --- | --- | --- |
-| **[Data Platform](https://github.com/Smiggus/lean-data-platform)** | Point-in-time market data: vendor ingestion, fundamentals keyed on filing date, split- and dividend-adjusted returns, a survivorship-free universe and about 80 data-quality checks. Publishes to Parquet and Iceberg. | Dagster, TimescaleDB, Iceberg |
+| **[Data Platform](https://github.com/Smiggus/lean-data-platform)** | Point-in-time market data: vendor ingestion, fundamentals keyed on filing date, split- and dividend-adjusted returns, a survivorship-free universe and about 80 data-quality checks, with results stored in ClickHouse. Publishes to Parquet and Iceberg. | Dagster, TimescaleDB, ClickHouse, Iceberg |
 | **[Meridian](https://github.com/Smiggus/meridian-factor-platform)** | Daily factor scores for US equities, served over an API. Statistical and ML models, including a factor risk model (market, 10 sectors, 7 styles) that blends EWMA with per-stock GARCH(1,1). Volatility and direction forecasting in progress. | Python, FastAPI, DuckDB |
 | **[Argus](https://github.com/Smiggus/argus-execution)** | Turns strategy targets into orders: nets sleeves into one book, applies risk limits last, sends orders through safety checks and reconciles fills with the broker. Paper account. | Python, PostgreSQL, IBKR, LEAN |
 | **Datamart** *(private)* | One dbt project that publishes every dataset to a shared schema. Each producer adds its models through merge requests. | dbt, PostgreSQL, Dagster |
 | **PortDash** *(private)* | Dashboard for the platform: NAV, factor scores, backtests and risk. | React, TypeScript, FastAPI |
-| **Cluster** *(private)* | Started as one Ubuntu box. Now k3s clusters on my own hardware, deployed from a self-hosted GitLab, with one shared release pipeline that versions every repo from its commit types. | Proxmox, k3s, ArgoCD, GitLab CI |
+| **Cluster** *(private)* | Started as one Ubuntu box. Now k3s clusters on my own hardware, deployed from a self-hosted GitLab. A shared CI pipeline sets the version number of every release. | Proxmox, k3s, ArgoCD, GitLab CI |
 
 More detail on [miguelpalanca.com/projects](https://miguelpalanca.com/projects/).
 
 ---
 
-## 🎓 IE coursework, taken further
+## IE Projects
 
-I keep building on my course projects after they are graded. Each row shows the course project, then my own extension.
+Course projects, and what I built on top of them after the course ended.
 
 | Course | Course project | My extension |
 | --- | --- | --- |
@@ -52,18 +52,20 @@ I keep building on my course projects after they are graded. Each row shows the 
 
 ---
 
-## 📈 Credit and structured equity *(in progress)*
+## Credit and Structured Equity
+
+All four are in progress.
 
 | Project | What it does |
 | --- | --- |
-| **Stressed credit case and IC memo** | Public filings to an Excel model (base, downside and stress cases, liquidity runway, covenant headroom, recovery by tranche) and an investment committee memo. Adding a company means a new config file. First company: Aston Martin Lagonda. |
+| **Stressed credit case and IC memo** | Builds an Excel model from public filings (base, downside and stress cases, liquidity runway, covenant headroom, recovery by tranche) and writes an investment committee memo. Adding a company means a new config file. First company: Aston Martin Lagonda. |
 | **ABS credit model** | Loan-level model for auto loan ABS: competing default and prepayment risks, pool cash flows and the waterfall. |
 | **Structured equity pricer** | Preferred equity and PIK holdco notes in a sponsor-backed company, with MOIC and IRR across scenarios next to common equity and senior debt. |
 | **Stressed-company screener** | Dagster and DuckDB pipeline on company filings that flags leverage, interest cover, maturity walls and going-concern notes. UK first, then EU. |
 
 ---
 
-## 🧰 Stack
+## Stack
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
@@ -75,6 +77,7 @@ I keep building on my course projects after they are graded. Each row shows the 
 ![Spark](https://img.shields.io/badge/Spark-E25A1C?style=flat-square&logo=apachespark&logoColor=white)
 ![Kafka](https://img.shields.io/badge/Kafka-231F20?style=flat-square&logo=apachekafka&logoColor=white)
 ![DuckDB](https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black)
+![ClickHouse](https://img.shields.io/badge/ClickHouse-FFCC01?style=flat-square&logo=clickhouse&logoColor=black)
 ![Dagster](https://img.shields.io/badge/Dagster-4F43DD?style=flat-square)
 ![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
