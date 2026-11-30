@@ -25,10 +25,11 @@ Vendor data comes in at one end and broker orders go out at the other. The publi
 | Project | What it does | Stack |
 | --- | --- | --- |
 | [Lean Data Platform](https://github.com/Smiggus/lean-data-platform) | Point-in-time market data: vendor ingestion, fundamentals keyed on filing date, split- and dividend-adjusted returns, a survivorship-free universe, a quarantine gate and about 80 data-quality checks. Publishes to Parquet and Iceberg. | Dagster, PostgreSQL / TimescaleDB, Iceberg, k3s |
-| [Meridian](https://github.com/Smiggus/meridian-factor-platform) | Daily factor scores for US equities, served over a read-only API. Uses statistical and ML models, including a factor risk model (market, 10 sectors, 7 styles) that blends EWMA with per-stock GARCH(1,1) specific variance. | Python, FastAPI, Dagster, DuckDB |
+| [Meridian](https://github.com/Smiggus/meridian-factor-platform) | Daily factor scores for US equities, served over a read-only API. Uses statistical and ML models, including a factor risk model (market, 10 sectors, 7 styles) that blends EWMA with per-stock GARCH(1,1) specific variance. Volatility and direction forecasting in progress. | Python, FastAPI, Dagster, DuckDB |
 | [Argus](https://github.com/Smiggus/argus-execution) | Turns strategy targets into orders: nets sleeves into one book, applies risk limits last, sends orders through safety checks and reconciles fills with the broker. Runs on a paper account. | Python, PostgreSQL, Interactive Brokers, LEAN |
+| Datamart (private) | One dbt project that publishes every dataset to a shared schema. Each producer adds its models through merge requests. | dbt, PostgreSQL, Dagster |
 | PortDash (private) | Dashboard for the platform: NAV, factor scores, backtests and risk. | React, TypeScript, FastAPI |
-| Cluster (private) | Started as one Ubuntu box, now k3s clusters on my own hardware, deployed from a self-hosted GitLab. | Proxmox, k3s, ArgoCD, GitLab CI |
+| Cluster (private) | Started as one Ubuntu box, now k3s clusters on my own hardware, deployed from a self-hosted GitLab, with one shared release pipeline that versions every repo from its commit types. | Proxmox, k3s, ArgoCD, GitLab CI |
 
 More detail on [miguelpalanca.com/projects](https://miguelpalanca.com/projects/).
 
@@ -45,6 +46,8 @@ More detail on [miguelpalanca.com/projects](https://miguelpalanca.com/projects/)
 
 ## In progress
 
+- [Credit Spread Decomposition](https://github.com/Smiggus/Credit-Spread-Decomp-ML): splits US corporate bond spreads into default, liquidity and risk premium parts, using TRACE data, Spark, ML default models, a Merton model and CDS, then prices bonds from the Treasury curve plus a forecast spread. Stage 1 of 9 done: an XGBoost spread model with a SHAP split by input group, off by 15.3 bp in investment grade and 50.3 bp in high yield on average out of sample.
+- **ABS credit model**: loan-level model for auto loan ABS, with competing default and prepayment risks, pool cash flows and the waterfall.
 - **Stressed credit case and IC memo**: takes public filings and builds an Excel model (base, downside and stress cases, liquidity runway, covenant headroom, recovery by tranche) and an investment committee memo. Set up so that adding a company means a new config file. First company: Aston Martin Lagonda.
 - **Structured equity pricer**: preferred equity and PIK holdco notes in a sponsor-backed company, with MOIC and IRR across scenarios next to common equity and senior debt.
 - **Stressed-company screener**: Dagster and DuckDB pipeline on company filings that flags leverage, interest cover, maturity walls and going-concern notes. UK (Companies House) first, then EU filings.
@@ -64,6 +67,6 @@ More detail on [miguelpalanca.com/projects](https://miguelpalanca.com/projects/)
 
 **Languages:** Python, SQL, TypeScript
 **Data and ML:** pandas, NumPy, scikit-learn, XGBoost, PyTorch, DuckDB, Spark, Kafka, NiFi
-**Orchestration and storage:** Dagster, PostgreSQL / TimescaleDB, Iceberg, Parquet
+**Orchestration and storage:** Dagster, dbt, PostgreSQL / TimescaleDB, Iceberg, Parquet
 **Infrastructure:** Linux, Docker, Kubernetes (k3s), ArgoCD, GitLab CI, GitHub Actions, Proxmox
 **Markets:** QuantConnect LEAN, Interactive Brokers API, FastAPI
